@@ -1,0 +1,73 @@
+﻿SECTOR REPORTING SCHEMA,,
+Category,Feld Identifier,Summary
+Call Sustainability,Sct_volte_erab_attempts,Number of VoLTE radio bearer establishments for all cells in the sector. This can be used in concert with the VoLTE accessibility metric to determine the magnitude of VoLTE access failures.
+Call Sustainability,Sct_volte_accessibility,"Measure of the accessibility performance for all VoLTE customers in all cells in the sector. This is a measure of the ability to establish a voice call within a sector. To simplify, this is a measure of the number of successes as a % of the total number of attempts within the sector"
+Call Sustainability,Sct_embb_erab_attempts,Number of data radio bearer establishment attempts in the sector. This can be used in concert with the eMBB accessibility metric to determine the magnitude of eMBB access failures.
+Call Sustainability,Sct_embb_accessibility,"Measure of the accessibility performance for all eMBB customers within the sector. This is a measure of the ability to establish a data session on across all cells in the sector. To simplify, this a measure of the number of successes as a % of the total number of attempts."
+Call Sustainability,Sct_volte_normal_releases,Total number of VoLTE session releases
+Call Sustainability,Sct_volte_subscriber_drop_rate,Measure of the retainability performance for VoLTE customers within an LTE sector. This is a measure of the ability to sustain a voice call in a sector. Measured as the ratio of abnormal releases / (abnormal releases + normal releases).
+Call Sustainability,Sct_embb_normal_releases,As above for generic data users (eMBB = mobile broadband)
+Call Sustainability,Sct_embb_subscriber_drop_rate,As above for generic data users (eMBB = mobile broadband)
+Traffic Volume / Load,Sct_rrc_users,Total number of RRC connected users across all cells in the sector during observation period
+Traffic Volume / Load,Sct_dl_pdcp_vol,"pmPdcpVolDlDrb - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink aggregated across all cells in the sector. 
+Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,Sct_ul_pdcp_vol,"pmPdcpVolUlDrb - Total packet (PDCP SDU) volume on DRBs that is received in uplink and transmitted over GTP-U aggregated across all cells in the sector. 
+Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,Sct_dl_mac_vol,"pmRadioThpVolDl - Successfully transferred data volume on MAC level in the downlink aggregated across all cells in the sector.
+Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,Sct_dl_mac_vol_scell,"pmRadioThpVolDlSCell - Total amount of transferred data volume on Medium Access Control (MAC) level in downlink that applies for the following types of traffic:
+- All SCell traffic as measured and reported on this cell.
+- Total SCell traffic to all UE instances that have another cell as primary component carrier (PCell) use this cell as an SCell. Unit: kilobit (1 000 bits)
+This counter is aggregated across all cells in the sector."
+Traffic Volume / Load,Sct_dl_mac_vol_ext_scell,"pmRadioThpVolTxDlSCellExt- Total amount of transferred data volume on MAC level in DL for all inter-eNodeB SCell traffic as measured and reported on PCell. This traffic is to all UE instances that have this cell as their primary component carrier (PCell) using inter-eNodeB SCells hosted on external eNodeBs.
+Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,Sct_ul_mac_vol,pmRadioThpVolUl - Successfully transferred data volume on MAC-level in UL. Accumulates data traffic for UEs that use this cell as their PCell or SCell.  Unit: kilobit (1 000 bits)
+Traffic Volume / Load,Sct_ul_mac_vol_scell,"pmRadioThpVolUlSCell - Total of successfully received data volume on MAC-level in the UL for SCell traffic, that is, the UE has another cell as its PCell CC. Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,Sct_dl_sessions,Number of DL sessions used in measurement of DL throughput distribution - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),Sct_avg_dltput_kbps,"Mean value DL ""Filtered"" Throughput - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]"
+Throughput (Filtered counter),Sct_p10_dltput_kbps,"10th percentile DL ""Filtered"" Thoughput - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]"
+Throughput (Filtered counter),Sct_p50_dltput_kbps,"50th percentile DL ""Filtered"" Thoughput - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]"
+Throughput (Filtered counter),Sct_p90_dltput_kbps,"90th percentile DL ""Filtered"" Thoughput - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]"
+Throughput (Filtered counter),Sct_dl_sessions_lt_5mbps,Number of sessions less than 5MBps - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),Sct_pct_sessions_lt_5mbps,% of sessions less than 5MBps - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),Sct_ul_lv_sessions,Number of low volume UL sessions used in measurement of low volume UL throughput distribution - pmMacUeThpUlMbbLowVolDistr[..]
+Throughput (Filtered counter),Sct_LV_avg_ultput_kbps,"Mean value of UL Low Volume ""Filtered"" Throughput - pmMacUeThpUlMbbLowVolDistr[..]"
+Throughput (Filtered counter),Sct_LV_P10_ultput_kbps,"10th Percentile UL  Low Volume ""Filtered"" Throughput - pmMacUeThpUlMbbLowVolDistr[..]"
+Throughput (Filtered counter),Sct_LV_P50_ultput_kbps,"50th Percentile UL  Low Volume ""Filtered"" Throughput - pmMacUeThpUlMbbLowVolDistr[..]"
+Throughput (Filtered counter),Sct_LV_P90_ultput_kbps,"90th Percentile UL  Low Volume ""Filtered"" Throughput - pmMacUeThpUlMbbLowVolDistr[..]"
+Throughput (Filtered counter),Sct_ul_hv_sessions,Number of high volume UL sessions used in measurement of high volume UL throughput distribution - pmMacUeThpUlMbbHighVolDistr[..]
+Throughput (Filtered counter),Sct_HV_avg_ultput_kbps,"Mean value of UL High Volume ""Filtered"" Throughput - pmMacUeThpUlMbbHighVolDistr[..]"
+Throughput (Filtered counter),Sct_HV_P10_ultput_kbps,"10th Percentile UL  High Volume ""Filtered"" Throughput - pmMacUeThpUlMbbHighVolDistr[..]"
+Throughput (Filtered counter),Sct_HV_P50_ultput_kbps,"50th Percentile UL  High Volume ""Filtered"" Throughput - pmMacUeThpUlMbbHighVolDistr[..]"
+Throughput (Filtered counter),Sct_HV_P90_ultput_kbps,"90th Percentile UL  High Volume ""Filtered"" Throughput - pmMacUeThpUlMbbHighVolDistr[..]"
+Throughput (Filtered counter),Sct_ul_sessions_lt_500kbps,Number of sessions less than 500Kbps - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),Sct_pct_ul_sessions_lt_500kbps,Number of sessions less than 500Kbps - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),Sct_pct_hv_sessions,% of all UL sessions that are classified as high volume.
+Component Carrier Traffic Volume/Load,Sct_a_rrc_users,A carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_b_rrc_users,B carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_e_rrc_users,E carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_f_rrc_users,F carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_h_rrc_users,H carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_j_rrc_users,J carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_k_rrc_users,K carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_a_dl_pdcp_vol,A carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_b_dl_pdcp_vol,B carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_e_dl_pdcp_vol,E carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_f_dl_pdcp_vol,F carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_h_dl_pdcp_vol,H carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_j_dl_pdcp_vol,J carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_k_dl_pdcp_vol,K carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_a_ul_pdcp_vol,A carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_b_ul_pdcp_vol,B carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_e_ul_pdcp_vol,E carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_f_ul_pdcp_vol,F carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_h_ul_pdcp_vol,H carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_j_ul_pdcp_vol,J carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_k_ul_pdcp_vol,K carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_a_subscription_ratio,A carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum
+Component Carrier Traffic Volume/Load,Sct_b_subscription_ratio,B carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum
+Component Carrier Traffic Volume/Load,Sct_e_subscription_ratio,E carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum
+Component Carrier Traffic Volume/Load,Sct_f_subscription_ratio,F carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum
+Component Carrier Traffic Volume/Load,Sct_h_subscription_ratio,H carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum
+Component Carrier Traffic Volume/Load,Sct_j_subscription_ratio,J carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum
+Component Carrier Traffic Volume/Load,Sct_k_subscription_ratio,K carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum

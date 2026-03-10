@@ -1,0 +1,220 @@
+﻿CELL REPORTING SCHEMA,,
+Category,Feld Identifier,Summary
+Configuration,NodeId,Unique eNB Identifier MECONTEXT
+Configuration,SiteId,The unique alpha-numeric identity of the site represented by the 4 letter LRD code.
+Configuration,SectorId,The unique alpha-numeric identity of the sector represented by the 4 letter LRD code of the site and the numerical identifier of the sector. The sector will contain >=1 cells with overlapping coverage.
+Configuration,technology,Alpha-numeric identifier for the RAN technology and deployment band of the cell
+Configuration,optimisation_cluster,"Cluster of geographically proximate sites of approximately ~20-30 to facilitate granular network observability, progressive deployment of changes and optimisation work"
+Configuration,state,State where site is located
+Configuration,msa,Mobile Service Area - City/Municipality of site location
+Configuration,ant_lat_gda94,Lattitude (GDA94)
+Configuration,ant_long_gda94,Longitude (GDA94)
+Configuration,EUtranCellFDDId,The unique alpha-numeric identity of the LTE cell
+Configuration,noOfTxAntennas,Number of antennas used for DL transmission.
+Configuration,noOfRxAntennas,Number of antennas used for UL transmission.
+Configuration,TMA,This field denotes whether there is a TMA present
+Configuration,configuredMaxTxPower,"MO: SectorCarrier
+Maximum output power to be used in a SectorCarrier. The output power is evenly distributed over antenna connectors used for TX transmission allocated for the SectorCarrier."
+Configuration,crsGain,"MO: EUtrancellFDD
+DL power offset for the Cell-specific Reference Signal (CRS)"
+Configuration,Power_per_RE_dBm,Derived value - Power transmitted per resource element 
+Configuration,CRS_Power_dBm,Derived value - Transmit power on the CRS (reference symbol). The CRS is the reference symbol used for locating/mobility and calculated as - 
+Configuration,dlChannelBandwidth,"EUtranCellFDD: 
+Bandwidth used for this spectrum"
+Configuration,dynCellSubscrCap,"MO: EUtranCellFDD
+Cell capacity estimation represents an estimated traffic rate when all available resources are supposed to be fully used in the cell. The cell capacity estimation is calculated from the average bit rate divided by average degree of usage, where the average bit rate indicates how many bit rates are used among the number of samples, while the degree of usage indicates how many PRBs are used amongst the available PRBs. There are three parameters, BitRate, UsedPRBs, and AvailablePRBs, and they are periodically and synchronically measured in the cell and accumulated as ΣBitRate, ΣUsedPRBs, and ΣAvailablePRBs respectively during estimation interval.
+
+Cell capacity estimation = Average bit rate / Average Degree Users = (Σ Bit rate / Number of samples) / (Σ Used PRBs / Σ Number of PRBs)"
+Configuration,threshServingLow_RSRP,"Derived value: qRXLevmin (MO: EUtranCellFDD) + threshServingLow  (MO: EUtranCellFDD) 
+Specifies the threshold that the signal strength of the serving cell must be below for cell reselection towards a lower priority Inter-Frequency or Inter-RAT frequency."
+Configuration,sNonIntraSearch_RSRP,"Derived value: qRXLevmin (MO: EUtranCellFDD) + sNonIntraSearch (struct:SIB3)
+Specifies the threshold that the signal strength of the serving cell must be below when inter-frequency and inter RAT measurements are required."
+Configuration,a1a2SearchThresholdRsrp,Specifies the entry and exit signal strength threshold for the search zone where other frequencies and technologies can be measured. Does not include hysterisis.
+Configuration,LB_a5Threshold1Rsrp,The source cell reference signal power threshold below which load balancing interfrequency handover on the soure cell is permitted/
+Configuration,LB_a5Threshold2Rsrp,The target cell reference signal power threshold above which load balancing interfrequency handover on the soure cell is permitted
+Configuration,MCPC_a5Threshold1Rsrp,The source cell reference signal power threshold below which poor coverage triggered interfrequency handover on the soure cell is permitted.
+Configuration,MCPC_a5Threshold2Rsrp,The target cell reference signal power threshold above which coverage triggered interfrequency handover on the soure cell is permitted.
+Configuration,EUTRANFREQREL_List,This field provides a list of EUTRANFREQRELATIONS in ascending order of frequency. An EUTRANFREQRELATION refers to a data structure that defines how a mobile should behave in active and idle mode when measuring a target frequency DIFFERENT from the frequency of the cell that the device is currently on. All subsequent fields with a prefix of  EUTRANFREQREL_ are parameters associated with this data structure and are listed in the same order as the EUTRANFREQRELATION frequencies listed here.
+Configuration,EUTRANFREQREL_cellReselectionPriority,Absolute priority of carrier frequency used by cell reselection procedure in idle mode
+Configuration,EUTRANFREQREL_connectedModeMobilityPrio,Prioritizes EUTRAN frequencies among all frequencies related to the cell for UEs in connected mode for non-voice services
+Configuration,EUTRANFREQREL_voicePrio,Prioritizes EUTRAN frequencies among all frequencies related to the cell for UEs in connected mode for voice services
+Configuration,EUTRANFREQREL_lbA5Thr1RsrpFreqOffset,EUTANFREQRELATION specific offset that can be applied to the a5Threshold1Rsrp value at the cell level to provide a frequency specific offsef.
+Configuration,EUTRANFREQREL_a5Threshold1Rsrp,EUTRANFREQRELATION specific a5Threshold1Rsrp threshold derived from EUTRANFREQREL_lbA5Thr1RsrpFreqOffset + LB_a5Threshold1Rsrp
+Configuration,EUTRANFREQREL_qRxLevMin,Minimum signal strength threshold on the target EUTRANFREQRELATION (Units: 1dB)
+Configuration,EUTRANFREQREL_threshXHigh,The idle threshold used by the UE when reselecting towards a higher priority frequency (EUTRANFREQRELATION) from the current serving frequency. (Units: 1 dB)
+Configuration,EUTRANFREQREL_threshXLow,The idle threshold used in reselection towards towards a lower priority frequency from a higher priority frequency (EUTRANFREQRELATION). Units (dB)
+Configuration,EUTRANFREQREL_threshXHigh_RSRP [derived],The idle threshold used by the UE when reselecting towards a higher priority frequency (EUTRANFREQRELATION) from the current serving frequency. Derivation = qRxLevmin (dBm) + threshXHigh (dB)
+Configuration,EUTRANFREQREL_threshXLow_RSRP [derived],The idle threshold used in reselection towards towards a lower priority frequency from a higher priority frequency. Derivation = qRxLevmin (dBm) + threshXLow (dB)
+Call Sustainability,datetime_i,Date and time in 15 minute resolution format: yyyy-MM-dd HH:mm
+Call Sustainability,volte_erab_attempts,Number of VoLTE radio bearer establishments on the cell. This can be used in concert with the VoLTE accessibility metric to determine the number of VoLTE access failures.
+Call Sustainability,volte_accessbility,Accessibility % for all VoLTE customers in the cell. This is a measure of the probability of being able to successfully establish a voice call within the cell.
+Call Sustainability,embb_erab_attempts,Number of data radio bearer establishments on the cell. This can be used in concert with the data radio bearer accessibility metric to determine the number of data radio bearer access failures.
+Call Sustainability,embb_accessibility,Accessibility % for all data customers in the cell. This is a measure of the probability of being able to successfully establish a data radio bearer session within the cell.
+Traffic Volume / Load,volte_normal_releases,Total number of VoLTE session releases
+Traffic Volume / Load,volte_subscriber_drop_rate,Measure of the retainability performance for VoLTE customers within the LTE cell. This is a measure of the probability of voice call failure once the call has been established.
+Traffic Volume / Load,embb_normal_releases,As above for generic data users (eMBB = mobile broadband)
+Traffic Volume / Load,embb_subscriber_drop_rate,As above for generic data users (eMBB = mobile broadband)
+Traffic Volume / Load,dl_pdcp_vol,"pmPdcpVolDlDrb - Total packet (PDCP SDU) volume on all DRBs that are transferred in downlink. 
+Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,ul_pdcp_vol,"pmPdcpVolUlDrb - Total packet (PDCP SDU) volume on DRBs that are received in uplink. 
+Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,dl_mac_vol,"pmRadioThpVolDl - Successfully transferred data volume on MAC level in the downlink.
+Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,dl_mac_vol_pcell,"Total transferred data volume on MAC level in the DL for the Pcell only:  pmRadioThpVolDl - pmRadioThpVolDlSCell
+Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,dl_mac_vol_scell,"pmRadioThpVolDlSCell - Total amount of transferred data volume on Medium Access Control (MAC) level in downlink that applies for the following types of traffic:
+- All SCell traffic as measured and reported on this cell.
+- Total SCell traffic to all UE instances that have another cell as primary component carrier (PCell) use this cell as an SCell. Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,dl_mac_vol_ext_scell,"pmRadioThpVolTxDlSCellExt- Total amount of transferred data volume on MAC level in DL for all inter-eNodeB SCell traffic as measured and reported on PCell. This traffic is to all UE instances that have this cell as their primary component carrier (PCell) using inter-eNodeB SCells hosted on external eNodeBs.
+Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,ul_mac_vol,pmRadioThpVolUl - Successfully transferred data volume on MAC-level in UL. Accumulates data traffic for UEs that use this cell as their PCell or SCell.  Unit: kilobit (1 000 bits)
+Traffic Volume / Load,ul_mac_vol_scell,"pmRadioThpVolUlSCell - Total of successfully received data volume on MAC-level in the UL for SCell traffic, that is, the UE has another cell as its PCell CC. Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,pdb_used_dl_dtch,"pmPrbUsedDlDtchSCell: 
+Total number of Physical Resource Block (PRB) pairs used for Data Radio Bearers (DRB) in DL applying for the following:
+- All SCell traffic as measured and reported on this cell.
+- Total SCell traffic to all UE instances that have another cell as their primary component carrier (PCell) using this cell as an SCell."
+Traffic Volume / Load,prb_usec_dl_dtch_scell,"pmPrbUsedDlDtch
+The total number of Physical Resource Block (PRB) pairs used for Data Radio Bearers (DRB) in the downlink.
+Scanner: Not included in any predefined scanner"
+Traffic Volume / Load,rrc_users,Average number of RRC connected users during observation period
+Traffic Volume / Load,subscription_ratio,"pmLbSubRatioSum
+Records the subscription ratio as the result of the traffic load assessment at every load balancing cycle. The values are accumulated each ROP, allowing the average subscription ratio to be presented for each period."
+Traffic Volume / Load,dl_spectral_efficiency,"DL Spectral Efficiency [b/s/Hz] = (1000/180)*(∑pmRadioThpVoLDl)/(∑pmPrbUsedDlDtch)
+pmRadioThpVolDl = Successfully transferred data volume on MAC level in downlink.
+pmPrbUsedDlDtch = Total number of PRB pairs used for DRBs in downlink."
+Traffic Volume / Load,ul_spectral_efficiency,"DL Spectral Efficiency [b/s/Hz] = (1000/180)*(∑pmRadioThpVoLUl)/(∑pmPrbUsedUlDtch)
+pmRadioThpVolUl = Successfully transferred data volume on MAC level in downlink.
+pmPrbUsedUlDtch = Total number of PRB pairs used for DRBs in downlink."
+Traffic Volume / Load,dl_capacity,"DL Available Capacity = 1/1+N = 1/(1+∑pmActiveUeDlSum/∑pmschedactivitycellDl)
+pmActiveUeDlSum = Number of UEs considered active in the downlink direction. For a carrier aggregation UE, is counted on PCell. The counter aggregates for each TTI the number of UEs with DRB data to send.
+pmschedactivitycellDl  = Aggregated number of ms in which DRB data has to be scheduled in downlink. For Carrier Aggregation, only pegged for PCell traffic. In each TTI, stepped when DRB data of PCell can be scheduled in DL."
+Traffic Volume / Load,ul_capacity,"UL Available Capacity = 1/1+N = 1/(1+∑pmActiveUeUlSum/∑pmschedactivitycellUl)
+pmActiveUeUlSum = Number of UEs considered active in the downlink direction. For a carrier aggregation UE, is counted on PCell. The counter aggregates for each TTI the number of UEs with DRB data to send.
+pmschedactivitycellUl  = Aggregated number of ms in which DRB data has to be scheduled in uplink. For Carrier Aggregation, only pegged for PCell traffic. In each TTI, stepped when DRB data of PCell can be scheduled in UL."
+Carrier Aggregation,pct_dl_no_ca_act,DL CA - % Samples UE scheduled on Pcell only ***After application of % UEs that are CA capable and CA configured
+Carrier Aggregation,pct_pcell_sched,DL CA - % Samples UE scheduled with Pcell  ***After application of % UEs that are CA capable and CA configured
+Carrier Aggregation,pct_dl_1sc_sched,DL CA - % Samples UE scheduled with 1 Scell  ***After application of % UEs that are CA capable and CA configured
+Carrier Aggregation,pct_dl_2sc_sched,DL CA - % Samples UE scheduled with 2 Scell ***After application of % UEs that are CA capable and CA configured
+Carrier Aggregation,pct_dl_3sc_sched,DL CA - % Samples UE scheduled with 3 Scell ***After application of % UEs that are CA capable and CA configured
+Carrier Aggregation,pct_dl_4sc_sched,DL CA - % Samples UE scheduled with 4 Scell ***After application of % UEs that are CA capable and CA configured
+Carrier Aggregation,pct_dl_5sc_sched,DL CA - % Samples UE scheduled with 5 Scell ***After application of % UEs that are CA capable and CA configured
+Carrier Aggregation,pct_dl_6sc_sched,DL CA - % Samples UE scheduled with 6 Scell ***After application of % UEs that are CA capable and CA configured
+Carrier Aggregation,pct_dl_7sc_sched,DL CA - % Samples UE scheduled with 7 Scell ***After application of % UEs that are CA capable and CA configured
+Carrier Aggregation,pct_ul_no_ca_conf,UL CA - % Samples UE scheduled on Pcell only ***After application of % UEs that are CA capable and CA configured
+Carrier Aggregation,pct_ul_pcell_sched,UL CA - % Samples UE scheduled with 1 Scell ***After application of % UEs that are CA capable and CA configured
+Carrier Aggregation,pct_ul_1cc_sched,UL CA - % Samples UE scheduled with 2 Scell ***After application of % UEs that are CA capable and CA configured
+Throughput (Filtered counter),dl_sessions,Number of DL sessions used in measurement of DL throughput distribution - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),avg_dltput_kbps,"Mean value DL ""Filtered"" Throughput - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]"
+Throughput (Filtered counter),p10_dltput_kbps,"10th percentile DL ""Filtered"" Thoughput - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]"
+Throughput (Filtered counter),p50_dltput_kbps,"50th percentile DL ""Filtered"" Thoughput - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]"
+Throughput (Filtered counter),p90_dltput_kbps,"90th percentile DL ""Filtered"" Thoughput - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]"
+Throughput (Filtered counter),dl_sessions_lt_5mbps,Number of sessions less than 5MBps - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),pct_sessions_lt_5mbps,% of sessions less than 5MBps - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),ul_lv_sessions,Number of low volume UL sessions used in measurement of low volume UL throughput distribution - pmMacUeThpUlMbbLowVolDistr[..]
+Throughput (Filtered counter),LV_avg_ultput_kbps,"Mean value of UL Low Volume ""Filtered"" Throughput - pmMacUeThpUlMbbLowVolDistr[..]"
+Throughput (Filtered counter),LV_P10_ultput_kbps,"10th Percentile UL  Low Volume ""Filtered"" Throughput - pmMacUeThpUlMbbLowVolDistr[..]"
+Throughput (Filtered counter),LV_P50_ultput_kbps,"50th Percentile UL  Low Volume ""Filtered"" Throughput - pmMacUeThpUlMbbLowVolDistr[..]"
+Throughput (Filtered counter),LV_P90_ultput_kbps,"90th Percentile UL  Low Volume ""Filtered"" Throughput - pmMacUeThpUlMbbLowVolDistr[..]"
+Throughput (Filtered counter),ul_hv_sessions,Number of high volume UL sessions used in measurement of high volume UL throughput distribution - pmMacUeThpUlMbbHighVolDistr[..]
+Throughput (Filtered counter),HV_avg_ultput_kbps,"Mean value of UL High Volume ""Filtered"" Throughput - pmMacUeThpUlMbbHighVolDistr[..]"
+Throughput (Filtered counter),HV_P10_ultput_kbps,"10th Percentile UL  High Volume ""Filtered"" Throughput - pmMacUeThpUlMbbHighVolDistr[..]"
+Throughput (Filtered counter),HV_P50_ultput_kbps,"50th Percentile UL  High Volume ""Filtered"" Throughput - pmMacUeThpUlMbbHighVolDistr[..]"
+Throughput (Filtered counter),HV_P90_ultput_kbps,"90th Percentile UL  High Volume ""Filtered"" Throughput - pmMacUeThpUlMbbHighVolDistr[..]"
+Throughput (Filtered counter),ul_sessions_lt_500kbps,Number of sessions less than 500Kbps - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),pct_ul_sessions_lt_500kbps,Number of sessions less than 500Kbps - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),pct_hv_sessions,% of all UL sessions that are classified as high volume  - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+RF Environment,tx_div,Abs. count of DL transmissoins using TX diversity - pmRadioTxRankDistr[..]
+RF Environment,clsm_rank1,Abs. count of MIMO 1x data streams - pmRadioTxRankDistr[..]
+RF Environment,clsm_rank2,Abs. count of MIMO 2x data streams - pmRadioTxRankDistr[..]
+RF Environment,clsm_rank3,Abs. count of MIMO 3x data streams - pmRadioTxRankDistr[..]
+RF Environment,clsm_rank4,Abs. count of MIMO 4x data streams - pmRadioTxRankDistr[..]
+RF Environment,pct_tx_div,% of DL transmissoins using TX diversity - pmRadioTxRankDistr[..]
+RF Environment,pct_clsm_rank1,% MIMO 1x data streams - pmRadioTxRankDistr[..]
+RF Environment,pct_clsm_rank2,% MIMO 2x data streams - pmRadioTxRankDistr[..]
+RF Environment,pct_clsm_rank3,% MIMO 3x data streams - pmRadioTxRankDistr[..]
+RF Environment,pct_clsm_rank4,% MIMO 4x data streams - pmRadioTxRankDistr[..]
+RF Environment,avg_cqi,Reported CQI value from UEs not in higher order modulation (HOM) mode in a distribution - pmRadioUeRepCqiDistr[..]
+RF Environment,pl_10th,10th percentile - UL Path loss (dB) - pmUlPathlossDistr[..]
+RF Environment,pl_50th,50th percentile - UL Path loss (dB) - pmUlPathlossDistr[..]
+RF Environment,pl_90th,90th percentile - UL Path loss (dB) - pmUlPathlossDistr[..]
+RF Environment,sinr_10th,10th percentile - PUSCH SINR (dB) - pmSinrPuschDistr[..]
+RF Environment,sinr_50th,50th percentile - PUSCH SINR (dB) - pmSinrPuschDistr[..]
+RF Environment,sinr_90th,90th percentile - PUSCH SINR (dB) - pmSinrPuschDistr[..]
+RF Environment,UE TA_10th_%ile,10th percentile - PUSCH SINR (dB) - pmSinrPuschDistr[..]
+RF Environment,UE TA_50th_%ile,50th percentile - PUSCH SINR (dB) - pmSinrPuschDistr[..]
+RF Environment,UE TA_90th_%ile,90th percentile - PUSCH SINR (dB) - pmSinrPuschDistr[..]
+,,
+,,
+SECTOR REPORTING SCHEMA,,
+Category,Feld Identifier,Summary
+Call Sustainability,Sct_volte_erab_attempts,Number of VoLTE radio bearer establishments for all cells in the sector. This can be used in concert with the VoLTE accessibility metric to determine the magnitude of VoLTE access failures.
+Call Sustainability,Sct_volte_accessibility,"Measure of the accessibility performance for all VoLTE customers in all cells in the sector. This is a measure of the ability to establish a voice call within a sector. To simplify, this is a measure of the number of successes as a % of the total number of attempts within the sector"
+Call Sustainability,Sct_embb_erab_attempts,Number of data radio bearer establishment attempts in the sector. This can be used in concert with the eMBB accessibility metric to determine the magnitude of eMBB access failures.
+Call Sustainability,Sct_embb_accessibility,"Measure of the accessibility performance for all eMBB customers within the sector. This is a measure of the ability to establish a data session on across all cells in the sector. To simplify, this a measure of the number of successes as a % of the total number of attempts."
+Call Sustainability,Sct_volte_normal_releases,Total number of VoLTE session releases
+Call Sustainability,Sct_volte_subscriber_drop_rate,Measure of the retainability performance for VoLTE customers within an LTE sector. This is a measure of the ability to sustain a voice call in a sector. Measured as the ratio of abnormal releases / (abnormal releases + normal releases).
+Call Sustainability,Sct_embb_normal_releases,As above for generic data users (eMBB = mobile broadband)
+Call Sustainability,Sct_embb_subscriber_drop_rate,As above for generic data users (eMBB = mobile broadband)
+Traffic Volume / Load,Sct_rrc_users,Total number of RRC connected users across all cells in the sector during observation period
+Traffic Volume / Load,Sct_dl_pdcp_vol,"pmPdcpVolDlDrb - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink aggregated across all cells in the sector. 
+Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,Sct_ul_pdcp_vol,"pmPdcpVolUlDrb - Total packet (PDCP SDU) volume on DRBs that is received in uplink and transmitted over GTP-U aggregated across all cells in the sector. 
+Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,Sct_dl_mac_vol,"pmRadioThpVolDl - Successfully transferred data volume on MAC level in the downlink aggregated across all cells in the sector.
+Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,Sct_dl_mac_vol_scell,"pmRadioThpVolDlSCell - Total amount of transferred data volume on Medium Access Control (MAC) level in downlink that applies for the following types of traffic:
+- All SCell traffic as measured and reported on this cell.
+- Total SCell traffic to all UE instances that have another cell as primary component carrier (PCell) use this cell as an SCell. Unit: kilobit (1 000 bits)
+This counter is aggregated across all cells in the sector."
+Traffic Volume / Load,Sct_dl_mac_vol_ext_scell,"pmRadioThpVolTxDlSCellExt- Total amount of transferred data volume on MAC level in DL for all inter-eNodeB SCell traffic as measured and reported on PCell. This traffic is to all UE instances that have this cell as their primary component carrier (PCell) using inter-eNodeB SCells hosted on external eNodeBs.
+Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,Sct_ul_mac_vol,pmRadioThpVolUl - Successfully transferred data volume on MAC-level in UL. Accumulates data traffic for UEs that use this cell as their PCell or SCell.  Unit: kilobit (1 000 bits)
+Traffic Volume / Load,Sct_ul_mac_vol_scell,"pmRadioThpVolUlSCell - Total of successfully received data volume on MAC-level in the UL for SCell traffic, that is, the UE has another cell as its PCell CC. Unit: kilobit (1 000 bits)"
+Traffic Volume / Load,Sct_dl_sessions,Number of DL sessions used in measurement of DL throughput distribution - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),Sct_avg_dltput_kbps,"Mean value DL ""Filtered"" Throughput - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]"
+Throughput (Filtered counter),Sct_p10_dltput_kbps,"10th percentile DL ""Filtered"" Thoughput - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]"
+Throughput (Filtered counter),Sct_p50_dltput_kbps,"50th percentile DL ""Filtered"" Thoughput - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]"
+Throughput (Filtered counter),Sct_p90_dltput_kbps,"90th percentile DL ""Filtered"" Thoughput - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]"
+Throughput (Filtered counter),Sct_dl_sessions_lt_5mbps,Number of sessions less than 5MBps - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),Sct_pct_sessions_lt_5mbps,% of sessions less than 5MBps - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),Sct_ul_lv_sessions,Number of low volume UL sessions used in measurement of low volume UL throughput distribution - pmMacUeThpUlMbbLowVolDistr[..]
+Throughput (Filtered counter),Sct_LV_avg_ultput_kbps,"Mean value of UL Low Volume ""Filtered"" Throughput - pmMacUeThpUlMbbLowVolDistr[..]"
+Throughput (Filtered counter),Sct_LV_P10_ultput_kbps,"10th Percentile UL  Low Volume ""Filtered"" Throughput - pmMacUeThpUlMbbLowVolDistr[..]"
+Throughput (Filtered counter),Sct_LV_P50_ultput_kbps,"50th Percentile UL  Low Volume ""Filtered"" Throughput - pmMacUeThpUlMbbLowVolDistr[..]"
+Throughput (Filtered counter),Sct_LV_P90_ultput_kbps,"90th Percentile UL  Low Volume ""Filtered"" Throughput - pmMacUeThpUlMbbLowVolDistr[..]"
+Throughput (Filtered counter),Sct_ul_hv_sessions,Number of high volume UL sessions used in measurement of high volume UL throughput distribution - pmMacUeThpUlMbbHighVolDistr[..]
+Throughput (Filtered counter),Sct_HV_avg_ultput_kbps,"Mean value of UL High Volume ""Filtered"" Throughput - pmMacUeThpUlMbbHighVolDistr[..]"
+Throughput (Filtered counter),Sct_HV_P10_ultput_kbps,"10th Percentile UL  High Volume ""Filtered"" Throughput - pmMacUeThpUlMbbHighVolDistr[..]"
+Throughput (Filtered counter),Sct_HV_P50_ultput_kbps,"50th Percentile UL  High Volume ""Filtered"" Throughput - pmMacUeThpUlMbbHighVolDistr[..]"
+Throughput (Filtered counter),Sct_HV_P90_ultput_kbps,"90th Percentile UL  High Volume ""Filtered"" Throughput - pmMacUeThpUlMbbHighVolDistr[..]"
+Throughput (Filtered counter),Sct_ul_sessions_lt_500kbps,Number of sessions less than 500Kbps - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),Sct_pct_ul_sessions_lt_500kbps,Number of sessions less than 500Kbps - pmUeThpDlMbbFiltered2Distr[..]  [Units: Kbps]
+Throughput (Filtered counter),Sct_pct_hv_sessions,% of all UL sessions that are classified as high volume.
+Component Carrier Traffic Volume/Load,Sct_a_rrc_users,A carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_b_rrc_users,B carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_e_rrc_users,E carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_f_rrc_users,F carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_h_rrc_users,H carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_j_rrc_users,J carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_k_rrc_users,K carrier - Total number of RRC connected users across all cells in the sector during observation period
+Component Carrier Traffic Volume/Load,Sct_a_dl_pdcp_vol,A carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_b_dl_pdcp_vol,B carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_e_dl_pdcp_vol,E carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_f_dl_pdcp_vol,F carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_h_dl_pdcp_vol,H carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_j_dl_pdcp_vol,J carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_k_dl_pdcp_vol,K carrier - Total packet (PDCP SDU) volume on UM and AM DRBs that are transferred in downlink - pmPdcpVolDlDrb  [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_a_ul_pdcp_vol,A carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_b_ul_pdcp_vol,B carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_e_ul_pdcp_vol,E carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_f_ul_pdcp_vol,F carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_h_ul_pdcp_vol,H carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_j_ul_pdcp_vol,J carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_k_ul_pdcp_vol,K carrier - Total packet (PDCP SDU) volume on DRBs that is received in uplink - pmPdcpVolUlDrb [Unit: kilobit (1 000 bits)]
+Component Carrier Traffic Volume/Load,Sct_a_subscription_ratio,A carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum
+Component Carrier Traffic Volume/Load,Sct_b_subscription_ratio,B carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum
+Component Carrier Traffic Volume/Load,Sct_e_subscription_ratio,E carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum
+Component Carrier Traffic Volume/Load,Sct_f_subscription_ratio,F carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum
+Component Carrier Traffic Volume/Load,Sct_h_subscription_ratio,H carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum
+Component Carrier Traffic Volume/Load,Sct_j_subscription_ratio,J carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum
+Component Carrier Traffic Volume/Load,Sct_k_subscription_ratio,K carrier - Subscription ratio as the result of the traffic load assessment at every load balancing cycle - pmLbSubRatioSum
